@@ -16,20 +16,16 @@ export default function ChatMessage({
   const elem = useRef<HTMLElement>(null);
   useEffect(() => {
     if (elem.current) {
-      elem.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      elem.current.scrollIntoView({ behavior: "smooth", block: "end" });
     }
   }, []);
   return (
-    <section
-      ref={elem}
-      style={{ minHeight: last ? "75%" : "max-content" }}
-      className="messageBlock"
-    >
+    <section ref={elem} className="messageBlock">
       {role === "user" ? (
         <div className="userPrompt">{content}</div>
       ) : (
         <div
-          style={{ paddingBottom: last ? "3rem" : "0" }}
+          style={{ paddingBottom: last ? (content ? "3rem" : "70%") : "0" }}
           className="response markdown-body"
         >
           {!loading ? (

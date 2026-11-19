@@ -10,6 +10,7 @@ type SideBarProps = {
   showSidebar: boolean;
   setSelectedChatId: Dispatch<SetStateAction<string>>;
   getChatHistory: () => chatObj[];
+  setShowSidebar: Dispatch<SetStateAction<boolean>>;
 };
 
 export default function SideBar({
@@ -17,6 +18,7 @@ export default function SideBar({
   showSidebar,
   setSelectedChatId,
   getChatHistory,
+  setShowSidebar,
 }: SideBarProps) {
   const chatHistory = getChatHistory();
   function handleNewChat() {
@@ -34,6 +36,7 @@ export default function SideBar({
 
   function handleClick(id: string) {
     setSelectedChatId(id);
+    setShowSidebar(false);
   }
 
   const historyListMap: JSX.Element[] = chatHistory.map((chatObj, i) => (

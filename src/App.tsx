@@ -52,6 +52,7 @@ export default function App(): JSX.Element {
         showSidebar={showSidebar}
         setSelectedChatId={setSelectedChatId}
         getChatHistory={getChatHistory}
+        setShowSidebar={setShowSidebar}
       />
       <ChatContainer
         key={selectedChatId}

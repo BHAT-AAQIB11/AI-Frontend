@@ -50,7 +50,7 @@
   padding: 3em 2em;
   display: flex;
   flex-direction: column;
-  justify-content: safe center;
+  justify-content: flex-start;
   align-items: center;
   min-height: 90%;
 }
@@ -85,7 +85,7 @@
 
 .response {
   font-size: 1rem;
-  background: transparent;
+  background: transparent !important;
 }
 
 .chatInputContainer {
