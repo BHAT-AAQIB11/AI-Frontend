@@ -1,3 +1,7 @@
+.appContainer {
+  height: 100%;
+}
+
 /* CHAT */
 
 .chatContainer {
@@ -24,16 +28,32 @@
   gap: 15px;
 }
 
+.sidebarBtn {
+  max-width: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: var(--BG-COLOR);
+  color: var(--TEXT-COLOR);
+  display: grid;
+  place-items: center;
+  padding: 0.4em;
+}
+
+.sidebarBtn:hover {
+  background: radial-gradient(gray, var(--BG-COLOR));
+}
+
+.sidebarBtn:focus {
+  outline: 2px solid gray;
+}
+
 .modelList {
   border-radius: 10px;
   padding: 0.2em 0.4em 0.3em;
   background: rgb(45, 45, 45, 0.6);
   color: var(--TEXT-COLOR);
   font-size: 0.8rem;
-}
-
-.sidebarBtn:focus {
-  outline: 2px solid dodgerblue;
 }
 
 .chatBox {
@@ -146,7 +166,7 @@
 
 .menu {
   user-select: none;
-  max-width: 400px;
+  max-width: 300px;
   font-family: "Dm Sans", sans-serif;
   padding: 0.6em;
   padding-right: 0;
@@ -162,7 +182,11 @@
 }
 
 .topContainer {
-  border-bottom: 1px solid;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 0.4em;
 }
 
 .menuHeading {
@@ -171,11 +195,12 @@
 }
 
 .newChatBtnContainer {
-  padding: 1em 0;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid;
 }
 
 .newChatBtn {
-  width: 110px;
+  max-width: 110px;
   border: none;
   border-radius: 10px;
   padding: 0.3em;
@@ -187,7 +212,8 @@
 }
 
 .newChatBtn svg {
-  width: 28%;
+  min-width: 25px;
+  width: 38%;
 }
 
 .chatHistory {
@@ -215,19 +241,10 @@
   font-size: 1.1rem;
 }
 
-.bottomContainer {
-  padding: 0.4em;
-  text-align: right;
-  border-top: 1px solid;
-  width: calc(100% - 0.6em);
-  background: inherit;
-  max-height: 10%;
-  z-index: 1;
+.menu.closed {
+  transform: translate(-100%, 0);
 }
 
-.settingBtn {
-  background: var(--BG-COLOR);
-  border: none;
-  color: var(--TEXT-COLOR);
-  width: 10%;
+.menu.open {
+  transform: translate(0, 0);
 }

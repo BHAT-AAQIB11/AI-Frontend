@@ -132,16 +132,6 @@ export default function ChatContainer({
       <div className="sidebarBtnContainer">
         <SideBarToggleBtn
           onClick={onClick}
-          style={{
-            width: "40px",
-            aspectRatio: "1",
-            borderRadius: "50%",
-            border: "1px solid",
-            background: "var(--BG-COLOR)",
-            color: "var(--TEXT-COLOR)",
-            display: "grid",
-            placeItems: "center",
-          }}
         />
         <div className="modelListContainer">
           <ModelList

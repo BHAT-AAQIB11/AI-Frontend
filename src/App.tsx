@@ -46,9 +46,8 @@ export default function App(): JSX.Element {
   }
 
   return (
-    <>
+    <div className="appContainer">
       <SideBar
-        onClick={() => setShowSidebar(false)}
         showSidebar={showSidebar}
         setSelectedChatId={setSelectedChatId}
         getChatHistory={getChatHistory}
@@ -56,10 +55,10 @@ export default function App(): JSX.Element {
       />
       <ChatContainer
         key={selectedChatId}
-        onClick={() => setShowSidebar(true)}
         selectedChatId={selectedChatId}
         selectedChatArr={selectedChatArr()}
+        onClick={() => setShowSidebar(true)}
       />
-    </>
+    </div>
   );
 }
