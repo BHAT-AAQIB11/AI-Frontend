@@ -44,6 +44,7 @@ export default function SideBar({
       text={chatObj.chatArr[0]?.content || "Say Hello To AI Frontend"}
     />
   ));
+
   return (
     <>
       <aside className={`menu${showSidebar ? " open" : " closed"}`}>

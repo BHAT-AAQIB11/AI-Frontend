@@ -2,6 +2,10 @@
   height: 100%;
 }
 
+.isResizing * {
+  transition: none !important;
+}
+
 /* CHAT */
 
 .chatContainer {
@@ -30,6 +34,7 @@
 
 .sidebarBtn {
   max-width: 40px;
+  width: 4.5rem;
   aspect-ratio: 1;
   border-radius: 50%;
   border: none;
@@ -171,41 +176,45 @@
   padding: 0.6em;
   padding-right: 0;
   width: 100%;
-  height: 100%;
-  border-right: 1px solid white;
+  height: 100svh;
+  border-right: 1px solid gray;
   position: fixed;
   background: var(--BG-COLOR);
   display: flex;
   flex-direction: column;
   z-index: 1;
-  transition: all 0.2s ease;
+  transition: transform 0.3s ease;
 }
 
 .topContainer {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   width: 100%;
   padding: 0 0.4em;
+  min-height: 65px;
 }
 
 .menuHeading {
   font-weight: 500;
   padding: 0.3em 0;
+  margin-right: auto;
+  white-space: nowrap;
 }
 
 .newChatBtnContainer {
   padding: 1.5rem 0;
-  border-bottom: 1px solid;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
 }
 
 .newChatBtn {
-  max-width: 110px;
+  max-width: 100px;
+  width: 100%;
   border: none;
   border-radius: 10px;
-  padding: 0.3em;
+  padding: 0.3em 0.4em;
   display: flex;
-  justify-content: space-around;
   align-items: center;
   font-weight: 600;
   font-size: 1.2rem;
@@ -213,13 +222,16 @@
 
 .newChatBtn svg {
   min-width: 25px;
-  width: 38%;
+  width: 30%;
+  margin-right: auto;
+  flex-shrink: 0;
 }
 
 .chatHistory {
   margin: 0.5rem 0;
   flex-grow: 1;
   overflow-y: auto;
+  white-space: nowrap;
 }
 
 .historyTitle {
@@ -247,4 +259,64 @@
 
 .menu.open {
   transform: translate(0, 0);
+}
+
+@media screen and (min-width: 768px) {
+  .appContainer {
+    display: flex;
+  }
+
+  .menu {
+    position: relative;
+    padding: 0.6em;
+    overflow-x: hidden;
+    flex-shrink: 0;
+    transition: width 0.3s ease;
+  }
+
+  .menu.closed {
+    transform: none;
+    width: 60px;
+    .menuHeading {
+      display: none;
+    }
+
+    .topContainer {
+      justify-content: center;
+      .sidebarBtn {
+        flex-shrink: 0;
+      }
+    }
+    .newChatBtnContainer {
+      .newChatBtn {
+        .navItemText {
+          display: none;
+        }
+      }
+    }
+    .chatHistory {
+      display: none;
+    }
+  }
+
+  .menu.open {
+    transform: none;
+    width: 300px;
+    .chatHistory {
+      display: block;
+    }
+    .newChatBtnContainer .newChatBtn {
+      .navItemText {
+        display: block;
+      }
+    }
+  }
+
+  .chatContainer {
+    flex-grow: 1;
+    .sidebarBtnContainer .sidebarBtn {
+      scale: 0 0;
+      border: 2px solid;
+    }
+  }
 }

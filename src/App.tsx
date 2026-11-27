@@ -1,7 +1,7 @@
 import ChatContainer from "./components/ChatContainer";
 import SideBar from "./components/SideBar";
 import "./App.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { JSX } from "react";
 
 export type onClick = () => void;
@@ -23,6 +23,27 @@ export default function App(): JSX.Element {
   const [selectedChatId, setSelectedChatId] = useState<string>(
     `${chatHistory.length - 1}`,
   );
+
+  useEffect(() => {
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    const container = document.querySelector(".appContainer");
+
+    function handleResize() {
+      container?.classList.add("isResizing");
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(() => {
+        container?.classList.remove("isResizing");
+      }, 300);
+    }
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      clearTimeout(resizeTimer);
+    };
+  }, []);
 
   function getChatHistory() {
     const stored = localStorage.getItem("chatHistory");
