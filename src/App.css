@@ -130,6 +130,47 @@
   padding: 0.3em;
 }
 
+.addFilesBtn {
+  width: clamp(25px, 2rem, 40px);
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  position: relative;
+  background: radial-gradient(white, var(--BG-COLOR));
+}
+
+.addFilesBtn .plusLine {
+  width: 65%;
+  height: 0.2rem;
+  background: black;
+  border-radius: 5px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  &:last-child {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+.filesOptions {
+  border-radius: 7px;
+  min-width: 120px;
+  min-height: 50px;
+  padding: 0.3em;
+  background: rgb(63, 63, 63);
+  border: 1px solid gray;
+}
+
+.filesOptions.visible {
+  position: absolute;
+}
+
+.filesOptions.hidden {
+  display: none;
+}
+
 .chatInput {
   flex-grow: 1;
   border: none;
@@ -145,6 +186,10 @@
   resize: none;
   field-sizing: content;
   scrollbar-width: none;
+}
+
+.chatInput:focus {
+  outline: none;
 }
 
 .chatSubmitBtn {

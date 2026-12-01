@@ -1,4 +1,4 @@
-import ChatContainer from "./components/ChatContainer";
+import ChatContainer from "./components/ChatContainer/ChatContainer";
 import SideBar from "./components/SideBar";
 import "./App.css";
 import { useState, useEffect } from "react";
