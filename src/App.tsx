@@ -10,6 +10,8 @@ export type chat = {
   role: "assistant" | "user";
   content: string;
   loading?: boolean;
+  images?: string[];
+  think?: boolean
 };
 
 export type chatObj = {

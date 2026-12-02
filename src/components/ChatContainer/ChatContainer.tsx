@@ -15,6 +15,12 @@ type ChatContainerProps = {
   selectedChatArr: chat[] | [];
 };
 
+export type image = {
+  id: string;
+  imageUrl: string;
+  image: File;
+};
+
 export default function ChatContainer({
   onClick,
   selectedChatId,
@@ -25,10 +31,30 @@ export default function ChatContainer({
   const [model, setModel] = useState(
     localStorage?.getItem("selected-model") || "",
   );
-  
+  const [images, setImages] = useState<image[]>([]);
+
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          const base64String = reader.result.split(",")[1];
+          resolve(base64String);
+        } else {
+          reject(new Error("Failed to read file as a data URL string."));
+        }
+      };
+
+      reader.onerror = () => {
+        reject(reader.error ?? new Error("FileReader encountered an error."));
+      };
+    });
+  };
+
   async function handleSubmit(
     e: SyntheticEvent<HTMLButtonElement | HTMLTextAreaElement>,
   ) {
@@ -48,7 +74,22 @@ export default function ChatContainer({
     const { signal } = controller;
     abortControllerRef.current = controller;
     const prevArr = chatArr ? chatArr : [];
-    const nextArr: chat[] = [...prevArr, { role: "user", content: promptText }];
+    const imageFileArr = images.map(async ({ image }) => {
+      const encodedImage = await fileToBase64(image);
+      return encodedImage;
+    });
+
+    const encodedImages = await Promise.all(imageFileArr);
+    console.log(encodedImages);
+    const nextArr: chat[] = [
+      ...prevArr,
+      {
+        role: "user",
+        content: promptText,
+        images: encodedImages,
+        think: false,
+      },
+    ];
     flushSync(() => {
       setChatArr([
         ...nextArr,
@@ -118,8 +159,6 @@ export default function ChatContainer({
       })
     : null;
 
-  
-
   return (
     <div className="chatContainer">
       <div className="sidebarBtnContainer">
@@ -134,8 +173,16 @@ export default function ChatContainer({
         </div>
       </div>
       <div className="chatBox">
-        <div className="chat" tabIndex={-1} >{chat}</div>
-        <ChatInputContainer setPromptText={setPromptText} promptText={promptText} handleSubmit={handleSubmit} />
+        <div className="chat" tabIndex={-1}>
+          {chat}
+        </div>
+        <ChatInputContainer
+          setPromptText={setPromptText}
+          promptText={promptText}
+          handleSubmit={handleSubmit}
+          images={images}
+          setImages={setImages}
+        />
       </div>
     </div>
   );
