@@ -13,25 +13,25 @@ import { type image } from "./ChatContainer";
 import { flushSync } from "react-dom";
 
 type ChatInputContainerProps = {
+  supportsImage: boolean;
   setPromptText: Dispatch<SetStateAction<string>>;
   promptText: string;
   handleSubmit: (
     e: SyntheticEvent<HTMLTextAreaElement | HTMLButtonElement, Event>,
   ) => void;
-  images: image[]
-  setImages: Dispatch<SetStateAction<image[]>>
+  images: image[];
+  setImages: Dispatch<SetStateAction<image[]>>;
 };
 
-
 export default function ChatInputContainer({
+  supportsImage,
   setPromptText,
   promptText,
   handleSubmit,
   images,
-  setImages
+  setImages,
 }: ChatInputContainerProps) {
   const [showOptions, setShowOptions] = useState<boolean>(false);
-  
 
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
@@ -161,6 +161,7 @@ export default function ChatInputContainer({
             className={`filesOptions${showOptions ? " visible" : " hidden"}`}
           >
             <button
+              disabled={!supportsImage}
               type="button"
               onClick={() => {
                 if (!addImageInputRef.current) return;

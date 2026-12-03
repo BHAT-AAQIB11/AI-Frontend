@@ -113,6 +113,20 @@ export async function streamAIResponse(
   }
 }
 
+export async function getModelInfo(model: string) {
+  try {
+    const res = await fetch("http://localhost:11434/api/show", {
+      method: "post",
+
+      body: JSON.stringify({ model: model }),
+    });
+    const data = await res.json();
+    return data;
+  } catch (e) {
+    console.error(e);
+  }
+}
+
 /* streamAIResponse(
   [
     { role: "user", content: "hello ai" },

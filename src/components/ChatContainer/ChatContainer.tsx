@@ -3,7 +3,7 @@ import SideBarToggleBtn from "../SideBarToggleBtn";
 import type { onClick } from "../../App";
 import type { JSX, SyntheticEvent } from "react";
 import ChatMessage from "../ChatMessage";
-import { streamAIResponse } from "../../request.js";
+import { getModelInfo, streamAIResponse } from "../../request.js";
 import { flushSync } from "react-dom";
 import ModelList from "../ModelList.js";
 import type { chat, chatObj } from "../../App";
@@ -21,6 +21,10 @@ export type image = {
   image: File;
 };
 
+type modelInfo = {
+  capabilities?: string[];
+};
+
 export default function ChatContainer({
   onClick,
   selectedChatId,
@@ -32,6 +36,19 @@ export default function ChatContainer({
     localStorage?.getItem("selected-model") || "",
   );
   const [images, setImages] = useState<image[]>([]);
+  const [modelInfo, setModelInfo] = useState<modelInfo>({});
+
+  useEffect(() => {
+    async function loadModelInfo() {
+      const data = await getModelInfo(model);
+      setModelInfo(data);
+    }
+    loadModelInfo();
+  }, [model]);
+
+  const supportsImage = modelInfo.capabilities
+    ? modelInfo.capabilities.includes("vision")
+    : false;
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -80,7 +97,7 @@ export default function ChatContainer({
     });
 
     const encodedImages = await Promise.all(imageFileArr);
-    console.log(encodedImages);
+
     const nextArr: chat[] = [
       ...prevArr,
       {
@@ -177,6 +194,7 @@ export default function ChatContainer({
           {chat}
         </div>
         <ChatInputContainer
+          supportsImage={supportsImage}
           setPromptText={setPromptText}
           promptText={promptText}
           handleSubmit={handleSubmit}
