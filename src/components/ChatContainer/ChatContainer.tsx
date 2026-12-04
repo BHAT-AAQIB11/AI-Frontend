@@ -46,7 +46,7 @@ export default function ChatContainer({
     loadModelInfo();
   }, [model]);
 
-  const supportsImage = modelInfo.capabilities
+  const supportsImage = modelInfo?.capabilities
     ? modelInfo.capabilities.includes("vision")
     : false;
 

@@ -198,7 +198,7 @@
   border-radius: 15px;
   min-width: 170px;
   min-height: 130px;
-  background: rgb(63, 63, 63);
+  background: rgb(50, 50, 50);
   border: 1px solid gray;
   padding: 0.3em 0;
   overflow: hidden;
@@ -219,12 +219,16 @@
   background: transparent;
   border: none;
   padding: 0.3em 1em;
-  color: var(--TEXT-COLOR);
+  color: whitesmoke;
   text-align: left;
   font-size: 1.1rem;
 
   &:hover {
     background: rgb(96, 95, 95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
   }
 }
 

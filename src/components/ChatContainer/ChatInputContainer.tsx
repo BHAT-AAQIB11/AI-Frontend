@@ -38,6 +38,20 @@ export default function ChatInputContainer({
   const addImageInputRef = useRef<HTMLInputElement>(null);
   const latestImagesRef = useRef(images);
 
+  useEffect(() => {
+    if (!showOptions) return;
+    function handleMouseDown(e: globalThis.MouseEvent) {
+      if (
+        optionsRef.current &&
+        !optionsRef.current.contains(e.target as Node)
+      ) {
+        setShowOptions(false);
+      }
+    }
+    document.addEventListener("mousedown", handleMouseDown);
+    return () => document.removeEventListener("mousedown", handleMouseDown);
+  }, [showOptions]);
+
   function handleChange(e: ChangeEvent<HTMLTextAreaElement>) {
     const textArea = e.currentTarget;
     setPromptText(textArea.value);
@@ -55,11 +69,6 @@ export default function ChatInputContainer({
     flushSync(() => {
       setShowOptions(true);
     });
-    if (!optionsRef.current) return;
-    const firstChild = optionsRef.current?.children[0];
-    if (firstChild instanceof HTMLElement) {
-      firstChild.focus();
-    }
   }
 
   function handleAddImages(e: ChangeEvent<HTMLInputElement>) {
