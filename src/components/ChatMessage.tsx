@@ -12,6 +12,7 @@ export default function ChatMessage({
   content,
   loading,
   last,
+  images,
 }: chatMessageProps) {
   const [messageBlockHeight, setMessageBlockHeight] = useState<number>(0);
   const elem = useRef<HTMLElement>(null);
@@ -27,11 +28,30 @@ export default function ChatMessage({
       setMessageBlockHeight(elem.current?.clientHeight);
     }
   }, [content]);
+
+  const imagesMap = images
+    ? images.map((string, i) => (
+        <div key={string + "-" + i} className="imageDiv">
+          <img src={`data:image/png;base64,${string}`} />
+        </div>
+      ))
+    : null;
+
   return (
     <>
       <section ref={elem} className="messageBlock">
         {role === "user" ? (
-          <div className="userPrompt">{content}</div>
+          <section className="userPromptBlock">
+            {images && (
+              <div
+                style={{ paddingBottom: "1rem" }}
+                className="userImagesContainer"
+              >
+                {imagesMap}
+              </div>
+            )}
+            <div className="userPrompt">{content}</div>
+          </section>
         ) : (
           <div className="response markdown-body">
             {!loading ? (

@@ -115,12 +115,12 @@ export default function ChatInputContainer({
   return (
     <>
       <form className="chatInputContainer">
-        <div
+        {images.length > 0 && <div
           className="imagesContainer"
-          style={{ paddingBottom: images.length > 0 ? "10px" : "0" }}
+          style={{marginBottom: '10px'}}
         >
           {imagesMap}
-        </div>
+        </div>}
         <div className="inputContainer">
           <button
             disabled={showOptions}

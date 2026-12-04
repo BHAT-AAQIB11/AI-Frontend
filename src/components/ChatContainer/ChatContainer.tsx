@@ -91,12 +91,16 @@ export default function ChatContainer({
     const { signal } = controller;
     abortControllerRef.current = controller;
     const prevArr = chatArr ? chatArr : [];
-    const imageFileArr = images.map(async ({ image }) => {
+    const imageFileArr = images.map(({ image }) => {
+      return image;
+    });
+
+    const encodedImagesArr = imageFileArr.map(async (image) => {
       const encodedImage = await fileToBase64(image);
       return encodedImage;
     });
 
-    const encodedImages = await Promise.all(imageFileArr);
+    const encodedImages = await Promise.all(encodedImagesArr);
 
     const nextArr: chat[] = [
       ...prevArr,
@@ -115,6 +119,7 @@ export default function ChatContainer({
     });
 
     setPromptText("");
+    setImages([]);
     try {
       await streamAIResponse(
         nextArr,
@@ -162,7 +167,7 @@ export default function ChatContainer({
   }, [chatArr]);
 
   const chat = chatArr
-    ? chatArr.map(({ role, content, loading }, i) => {
+    ? chatArr.map(({ role, content, loading, images }, i) => {
         const isLastIndex = i === chatArr.length - 1;
         return (
           <ChatMessage
@@ -171,6 +176,7 @@ export default function ChatContainer({
             loading={loading}
             last={isLastIndex}
             content={content}
+            images={images}
           />
         );
       })
