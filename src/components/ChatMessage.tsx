@@ -15,6 +15,7 @@ export default function ChatMessage({
   images,
 }: chatMessageProps) {
   const [messageBlockHeight, setMessageBlockHeight] = useState<number>(0);
+  const [imagePreviewSrc, setImagePreviewSrc] = useState("");
   const elem = useRef<HTMLElement>(null);
   const spaceRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -31,14 +32,33 @@ export default function ChatMessage({
 
   const imagesMap = images
     ? images.map((string, i) => (
-        <div key={string + "-" + i} className="imageDiv">
-          <img src={`data:image/png;base64,${string}`} />
+        <div
+          key={string + "-" + i}
+          id={string.slice(0, 10) + i}
+          className="imageDiv"
+        >
+          <img
+            onClick={(e) => setImagePreviewSrc(e.currentTarget.src)}
+            src={`data:image/png;base64,${string}`}
+          />
         </div>
       ))
     : null;
 
   return (
     <>
+      {imagePreviewSrc && (
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setImagePreviewSrc("");
+            }
+          }}
+          className="imagePreview"
+        >
+          <img src={imagePreviewSrc} />
+        </div>
+      )}
       <section ref={elem} className="messageBlock">
         {role === "user" ? (
           <section className="userPromptBlock">
