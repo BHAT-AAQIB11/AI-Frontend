@@ -79,6 +79,7 @@ export default function ChatContainer({
     if (!model) {
       return;
     }
+    
     if (!promptText) {
       return;
     }

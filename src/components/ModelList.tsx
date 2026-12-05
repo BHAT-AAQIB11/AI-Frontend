@@ -1,5 +1,5 @@
 import type { ModelItemArray } from "../request";
-import type { ChangeEvent } from "react";
+import { useEffect, type ChangeEvent } from "react";
 import useFetch from "../hooks/useFetch";
 
 export default function ModelList({
@@ -18,6 +18,17 @@ export default function ModelList({
   const modelListMap = data?.models.map(({ name }) => (
     <option key={name}>{name}</option>
   ));
+
+  useEffect(() => {
+    if (!data) return;
+    if (!localStorage.getItem("selected-model")) {
+      setModel(data?.models[0].name);
+      localStorage.setItem(
+        "selected-model",
+        JSON.stringify(data?.models[0].name),
+      );
+    }
+  }, [data]);
 
   return (
     <select
