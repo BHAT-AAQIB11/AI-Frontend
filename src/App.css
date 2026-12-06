@@ -155,7 +155,23 @@
 }
 
 .imagePreview img {
-  width: 80%;
+  max-width: 80%;
+  max-height: 80%;
+}
+
+.closePreviewButton {
+  position: absolute;
+  width: 2rem;
+  top: 10%;
+  aspect-ratio: 1;
+  right: 5%;
+  background: transparent;
+  border: none;
+  z-index: 6;
+  rotate: 45deg;
+  .plusLine {
+    background: var(--TEXT-COLOR);
+  }
 }
 
 .imagesContainer,

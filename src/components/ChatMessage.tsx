@@ -56,6 +56,13 @@ export default function ChatMessage({
           }}
           className="imagePreview"
         >
+          <button
+            className="closePreviewButton"
+            onClick={() => setImagePreviewSrc("")}
+          >
+            <div className="plusLine"></div>
+            <div className="plusLine"></div>
+          </button>
           <img src={imagePreviewSrc} />
         </div>
       )}
