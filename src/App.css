@@ -421,10 +421,38 @@
   width: 95%;
 }
 
-.historyList li {
+.historyList .historyListItem {
+  width: 100%;
   border-bottom: 0.5px solid;
   padding: 0.5em;
   font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  .deleteChatBtn {
+    width: 10%;
+    border: none;
+    margin-left: auto;
+    background: transparent;
+    color: red;
+    display: none;
+    opacity: 0;
+    place-items: center;
+    transition:
+      opacity 0.3s ease,
+      display 0.3s ease allow-discrete;
+
+    svg {
+      width: 80%;
+    }
+  }
+}
+
+:is(.historyListItem:hover) .deleteChatBtn {
+  display: grid;
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 .menu.closed {

@@ -11,7 +11,7 @@ export type chat = {
   content: string;
   loading?: boolean;
   images?: string[];
-  think?: boolean
+  think?: boolean;
 };
 
 export type chatObj = {
@@ -49,7 +49,7 @@ export default function App(): JSX.Element {
 
   function getChatHistory() {
     const stored = localStorage.getItem("chatHistory");
-    if (!stored) {
+    if (!stored || stored.length <= 0) {
       console.log("added history");
       localStorage.setItem(
         "chatHistory",

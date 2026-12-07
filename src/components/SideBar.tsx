@@ -1,6 +1,6 @@
 import SideBarToggleBtn from "./SideBarToggleBtn";
 import HistoryListItem from "./HistoryListItem";
-import { type JSX, type Dispatch, type SetStateAction } from "react";
+import { type JSX, type Dispatch, type SetStateAction, useState } from "react";
 
 import type { chatObj } from "../App";
 
@@ -17,16 +17,26 @@ export default function SideBar({
   getChatHistory,
   setShowSidebar,
 }: SideBarProps) {
-  const chatHistory = getChatHistory();
+  const [chatHistory, setChatHistory] = useState(() => getChatHistory());
   function handleNewChat() {
+    if (!chatHistory.length) {
+      const chatArr = [{ id: `0`, chatArr: [] }];
+      setChatHistory(chatArr);
+      localStorage.setItem("chatHistory", JSON.stringify(chatArr));
+      console.log("orange");
+      return;
+    }
     const lastChatObj = chatHistory[0];
     if (!lastChatObj?.chatArr.length) {
       setSelectedChatId(lastChatObj.id);
+      console.log("pear");
       return;
     }
+    console.log("apple");
     const newChatId = `${chatHistory.length}`;
     const newChatObj = { id: newChatId, chatArr: [] };
     const newChatHistory = [newChatObj, ...chatHistory];
+    setChatHistory(newChatHistory);
     setSelectedChatId(newChatId);
     localStorage.setItem("chatHistory", JSON.stringify(newChatHistory));
   }
@@ -36,12 +46,22 @@ export default function SideBar({
     setShowSidebar(false);
   }
 
+  function handleDeleteChat(id: string) {
+    const newChatHistory = chatHistory.filter((chatObj) => chatObj.id !== id);
+    setChatHistory(newChatHistory);
+    Number(id) > 0
+      ? setSelectedChatId(`${Number(id) - 1}`)
+      : setSelectedChatId("0");
+    localStorage.setItem("chatHistory", JSON.stringify(newChatHistory));
+  }
+
   const historyListMap: JSX.Element[] = chatHistory.map((chatObj, i) => (
     <HistoryListItem
       key={`${i}`}
       id={`${chatObj.id}`}
       onClick={handleClick}
       text={chatObj.chatArr[0]?.content || "Say Hello To AI Frontend"}
+      handleDeleteChat={handleDeleteChat}
     />
   ));
 
