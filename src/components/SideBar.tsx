@@ -1,39 +1,39 @@
 import SideBarToggleBtn from "./SideBarToggleBtn";
 import HistoryListItem from "./HistoryListItem";
-import { type JSX, type Dispatch, type SetStateAction, useState } from "react";
+import { type JSX, type Dispatch, type SetStateAction } from "react";
 
 import type { chatObj } from "../App";
 
 type SideBarProps = {
   showSidebar: boolean;
   setSelectedChatId: Dispatch<SetStateAction<string>>;
-  getChatHistory: () => chatObj[];
+  chatHistory: chatObj[];
+  setChatHistory: Dispatch<SetStateAction<chatObj[]>>;
   setShowSidebar: Dispatch<SetStateAction<boolean>>;
+  randomId: () => string;
 };
 
 export default function SideBar({
   showSidebar,
   setSelectedChatId,
-  getChatHistory,
+  chatHistory,
+  setChatHistory,
   setShowSidebar,
+  randomId,
 }: SideBarProps) {
-  const [chatHistory, setChatHistory] = useState(() => getChatHistory());
   function handleNewChat() {
     if (!chatHistory.length) {
-      const chatArr = [{ id: `0`, chatArr: [] }];
+      const chatArr = [{ id: randomId(), chatArr: [] }];
       setChatHistory(chatArr);
       localStorage.setItem("chatHistory", JSON.stringify(chatArr));
-      console.log("orange");
       return;
     }
     const lastChatObj = chatHistory[0];
     if (!lastChatObj?.chatArr.length) {
       setSelectedChatId(lastChatObj.id);
-      console.log("pear");
       return;
     }
-    console.log("apple");
-    const newChatId = `${chatHistory.length}`;
+    const newChatId = randomId();
     const newChatObj = { id: newChatId, chatArr: [] };
     const newChatHistory = [newChatObj, ...chatHistory];
     setChatHistory(newChatHistory);
@@ -43,15 +43,34 @@ export default function SideBar({
 
   function handleClick(id: string) {
     setSelectedChatId(id);
-    setShowSidebar(false);
+    console.log(id);
   }
 
   function handleDeleteChat(id: string) {
     const newChatHistory = chatHistory.filter((chatObj) => chatObj.id !== id);
+    if (!newChatHistory || !newChatHistory.length) {
+      const id = randomId();
+      setChatHistory([{ id: id, chatArr: [] }]);
+      localStorage.setItem(
+        "chatHistory",
+        JSON.stringify([{ id: id, chatArr: [] }]),
+      );
+      setSelectedChatId(id);
+      return;
+    }
+
+    const deletedChat = chatHistory.find((chatObj) => chatObj.id === id);
+    if (!deletedChat) return;
+    const deletedChatIndex = chatHistory.indexOf(deletedChat);
+    if (deletedChatIndex) {
+      const previousChatId = chatHistory[deletedChatIndex - 1].id;
+      setSelectedChatId(previousChatId);
+    } else if (chatHistory.length > 1) {
+      const nextChatId = chatHistory[deletedChatIndex + 1].id;
+      setSelectedChatId(nextChatId);
+    }
+
     setChatHistory(newChatHistory);
-    Number(id) > 0
-      ? setSelectedChatId(`${Number(id) - 1}`)
-      : setSelectedChatId("0");
     localStorage.setItem("chatHistory", JSON.stringify(newChatHistory));
   }
 

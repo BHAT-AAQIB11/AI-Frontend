@@ -19,11 +19,30 @@ export type chatObj = {
   chatArr: chat[];
 };
 
+function randomId(): string {
+  return Date.now() + "/-+/" + Math.random().toString(36).slice(2);
+}
+
+function getChatHistory() {
+  const stored = localStorage.getItem("chatHistory");
+  if (!stored || JSON.parse(stored).length <= 0) {
+    localStorage.setItem(
+      "chatHistory",
+      JSON.stringify([{ id: randomId(), chatArr: [] }]),
+    );
+    return [{ id: randomId(), chatArr: [] }];
+  }
+  const history = JSON.parse(stored);
+  return history;
+}
+
 export default function App(): JSX.Element {
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
-  const chatHistory = getChatHistory();
+  const [chatHistory, setChatHistory] = useState<chatObj[]>(() =>
+    getChatHistory(),
+  );
   const [selectedChatId, setSelectedChatId] = useState<string>(
-    `${chatHistory.length - 1}`,
+    chatHistory[chatHistory.length - 1].id,
   );
 
   useEffect(() => {
@@ -47,20 +66,6 @@ export default function App(): JSX.Element {
     };
   }, []);
 
-  function getChatHistory() {
-    const stored = localStorage.getItem("chatHistory");
-    if (!stored || stored.length <= 0) {
-      console.log("added history");
-      localStorage.setItem(
-        "chatHistory",
-        JSON.stringify([{ id: `0`, chatArr: [] }]),
-      );
-      return [];
-    }
-    const history = JSON.parse(stored);
-    return history;
-  }
-
   function selectedChatArr(): chat[] | [] {
     return (
       chatHistory.find((chatObj: chatObj) => chatObj.id === selectedChatId)
@@ -73,14 +78,17 @@ export default function App(): JSX.Element {
       <SideBar
         showSidebar={showSidebar}
         setSelectedChatId={setSelectedChatId}
-        getChatHistory={getChatHistory}
+        chatHistory={chatHistory}
+        setChatHistory={setChatHistory}
         setShowSidebar={setShowSidebar}
+        randomId={randomId}
       />
       <ChatContainer
         key={selectedChatId}
         selectedChatId={selectedChatId}
         selectedChatArr={selectedChatArr()}
         onClick={() => setShowSidebar(true)}
+        setChatHistory={setChatHistory}
       />
     </div>
   );

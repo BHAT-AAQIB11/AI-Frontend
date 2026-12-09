@@ -428,6 +428,10 @@
   font-size: 1.1rem;
   display: flex;
   align-items: center;
+  p {
+    max-width: 85%;
+    overflow: hidden;
+  }
   .deleteChatBtn {
     width: 10%;
     border: none;

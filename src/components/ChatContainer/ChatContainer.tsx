@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import SideBarToggleBtn from "../SideBarToggleBtn";
 import type { onClick } from "../../App";
-import type { JSX, SyntheticEvent } from "react";
+import type { Dispatch, JSX, SetStateAction, SyntheticEvent } from "react";
 import ChatMessage from "../ChatMessage";
 import { getModelInfo, streamAIResponse } from "../../request.js";
 import { flushSync } from "react-dom";
@@ -13,6 +13,7 @@ type ChatContainerProps = {
   onClick: onClick;
   selectedChatId: string;
   selectedChatArr: chat[] | [];
+  setChatHistory: Dispatch<SetStateAction<chatObj[]>>
 };
 
 export type image = {
@@ -29,6 +30,7 @@ export default function ChatContainer({
   onClick,
   selectedChatId,
   selectedChatArr,
+  setChatHistory,
 }: ChatContainerProps): JSX.Element {
   const [chatArr, setChatArr] = useState<chat[]>(selectedChatArr);
   const [promptText, setPromptText] = useState("");
@@ -79,7 +81,7 @@ export default function ChatContainer({
     if (!model) {
       return;
     }
-    
+
     if (!promptText) {
       return;
     }
@@ -155,15 +157,16 @@ export default function ChatContainer({
     if (!chatArr || chatArr.length === 0) return;
     const stored = localStorage.getItem("chatHistory");
     if (!stored) return;
-    const chatHistory = JSON.parse(stored);
+    const storedChatHistory = JSON.parse(stored);
 
-    const chatHistoryArr = chatHistory.map((chatObj: chatObj) => {
+    const chatHistoryArr = storedChatHistory.map((chatObj: chatObj) => {
       if (chatObj.id === selectedChatId) {
         return { ...chatObj, chatArr: chatArr };
       } else {
         return chatObj;
       }
     });
+    setChatHistory(chatHistoryArr);
     localStorage.setItem("chatHistory", JSON.stringify([...chatHistoryArr]));
   }, [chatArr]);
 
