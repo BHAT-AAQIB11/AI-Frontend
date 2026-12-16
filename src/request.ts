@@ -71,11 +71,13 @@ export async function streamAIResponse(
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     const reader = response.body?.getReader();
+
     const decoder = new TextDecoder();
     let buffer = "";
     while (true) {
       if (signal?.aborted) {
-        throw new DOMException("The user aborted a request.", "AbortError");
+        await reader.cancel();
+        break;
       }
       const { done, value } = await reader.read();
       if (done) break;
@@ -98,17 +100,30 @@ export async function streamAIResponse(
             chunk(content);
           }
         } catch (error: any) {
-          if (error?.name === "AbortError") {
-            console.log("Fetch successfully aborted.");
-            throw error;
-          } else {
-            console.error("Streaming error:", error);
-            throw error;
+          if (
+            signal?.aborted ||
+            error?.name === "AbortError" ||
+            error === "Stopped generation" ||
+            error?.message === "Stopped generation"
+          ) {
+            return;
           }
+          console.error("Streaming error:", error);
+          throw error;
         }
       }
     }
   } catch (error: any) {
+    const msg = String(error?.message || error || "").toLowerCase();
+    if (
+      signal?.aborted ||
+      error?.name === "AbortError" ||
+      msg.includes("abort") ||
+      msg.includes("stopped generation") ||
+      error?.message?.includes("aborted")
+    ) {
+      return;
+    }
     console.error(error);
   }
 }

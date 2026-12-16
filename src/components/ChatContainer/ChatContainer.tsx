@@ -13,7 +13,7 @@ type ChatContainerProps = {
   onClick: onClick;
   selectedChatId: string;
   selectedChatArr: chat[] | [];
-  setChatHistory: Dispatch<SetStateAction<chatObj[]>>
+  setChatHistory: Dispatch<SetStateAction<chatObj[]>>;
 };
 
 export type image = {
@@ -39,6 +39,7 @@ export default function ChatContainer({
   );
   const [images, setImages] = useState<image[]>([]);
   const [modelInfo, setModelInfo] = useState<modelInfo>({});
+  const [isStreaming, setIsStreaming] = useState<boolean>(false);
 
   useEffect(() => {
     async function loadModelInfo() {
@@ -74,6 +75,10 @@ export default function ChatContainer({
     });
   };
 
+  function handleStop() {
+    abortControllerRef.current?.abort("Stopped generation");
+  }
+
   async function handleSubmit(
     e: SyntheticEvent<HTMLButtonElement | HTMLTextAreaElement>,
   ) {
@@ -87,7 +92,7 @@ export default function ChatContainer({
     }
 
     if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
+      handleStop();
     }
 
     const controller = new AbortController();
@@ -123,6 +128,7 @@ export default function ChatContainer({
 
     setPromptText("");
     setImages([]);
+    setIsStreaming(true);
     try {
       await streamAIResponse(
         nextArr,
@@ -143,12 +149,28 @@ export default function ChatContainer({
         signal,
       );
     } catch (error: any) {
-      if (error.name === "AbortError") {
-        throw error;
+      if (
+        abortControllerRef.current?.signal.aborted ||
+        signal.aborted ||
+        error === "Stopped generation" ||
+        (error instanceof Error && error.name === "AbortError") ||
+        error?.message === "Stopped generation" ||
+        error?.message?.includes("aborted")
+      ) {
+        return;
       }
+      console.error(error);
     } finally {
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null;
+        setIsStreaming(false);
+        setChatArr((prev) => {
+          const last = prev[prev.length - 1];
+          if (last?.role === "assistant" && last.loading) {
+            return [...prev.slice(0, -1), { ...last, loading: false }];
+          }
+          return prev;
+        });
       }
     }
   }
@@ -208,6 +230,8 @@ export default function ChatContainer({
           setPromptText={setPromptText}
           promptText={promptText}
           handleSubmit={handleSubmit}
+          isStreaming={isStreaming}
+          onStop={handleStop}
           images={images}
           setImages={setImages}
         />

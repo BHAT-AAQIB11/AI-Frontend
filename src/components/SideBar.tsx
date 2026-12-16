@@ -43,7 +43,6 @@ export default function SideBar({
 
   function handleClick(id: string) {
     setSelectedChatId(id);
-    console.log(id);
   }
 
   function handleDeleteChat(id: string) {

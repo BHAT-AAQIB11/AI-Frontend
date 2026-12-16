@@ -82,7 +82,11 @@ export default function ChatMessage({
         ) : (
           <div className="response markdown-body">
             {!loading ? (
-              <Markdown>{content}</Markdown>
+              content.trim() ? (
+      <Markdown>{content}</Markdown>
+    ) : (
+      <div className="responseStopped">Response stopped.</div>
+    )
             ) : (
               last && (
                 <div>
