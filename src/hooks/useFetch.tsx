@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function useFetch<T>(url: string) {
+export default function useFetch<T>(url: string, refreshKey = 0) {
   const [data, setData] = useState<T | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
@@ -40,6 +40,6 @@ export default function useFetch<T>(url: string) {
     return () => {
       controller.abort();
     };
-  }, [url]);
+  }, [url, refreshKey]);
   return { data, isLoading, error };
 }

@@ -53,12 +53,171 @@
   outline: 2px solid gray;
 }
 
-.modelList {
+.modelDropdown {
+  position: relative;
+}
+
+.modelDropdownTrigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  border: 1px solid transparent;
   border-radius: 10px;
-  padding: 0.2em 0.4em 0.3em;
+  padding: 0.25em 0.55em 0.3em;
   background: rgb(45, 45, 45, 0.6);
   color: var(--TEXT-COLOR);
   font-size: 0.8rem;
+  line-height: 1.2;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.modelDropdownTrigger:hover,
+.modelDropdownTrigger[aria-expanded="true"] {
+  background: rgb(60, 60, 60, 0.85);
+  border-color: rgb(255, 255, 255, 0.15);
+}
+
+.modelDropdownTrigger:focus-visible {
+  outline: 2px solid rgb(255, 255, 255, 0.35);
+  outline-offset: 1px;
+}
+
+.modelDropdownChevron {
+  font-size: 1em;
+  line-height: 1;
+  margin-bottom: auto;
+  opacity: 0.75;
+}
+
+.modelDropdownPanel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: min(320px, calc(100vw - 2rem));
+  padding: 0.35em;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  border: 1px solid rgb(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+.modelDropdownList {
+  display: flex;
+  flex-direction: column;
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+}
+
+.modelDropdownOption {
+  width: 100%;
+  padding: 0.45em 0.6em;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--TEXT-COLOR);
+  font-size: 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.12s ease;
+}
+
+.modelDropdownOption:hover {
+  background: rgb(255, 255, 255, 0.08);
+}
+
+.modelDropdownOption.selected {
+  background: rgb(255, 255, 255, 0.14);
+  font-weight: 600;
+}
+
+.modelDropdownMessage {
+  padding: 0.45em 0.6em;
+  font-size: 0.78rem;
+  color: rgb(255, 255, 255, 0.65);
+}
+
+.modelDropdownError {
+  color: rgb(250, 180, 180);
+  white-space: normal;
+}
+
+.modelDropdownDivider {
+  height: 1px;
+  margin: 0.35em 0.2em;
+  background: rgb(255, 255, 255, 0.12);
+}
+
+.modelUrlSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 0.35em 0.35em 0.45em;
+}
+
+.modelUrlLabel {
+  font-size: 0.72rem;
+  color: rgb(255, 255, 255, 0.65);
+  letter-spacing: 0.02em;
+}
+
+.modelUrlInputRow {
+  display: flex;
+  gap: 0.35em;
+}
+
+.modelUrlInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35em 0.5em;
+  border: 1px solid rgb(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: rgb(255, 255, 255, 0.06);
+  color: var(--TEXT-COLOR);
+  font-size: 0.75rem;
+}
+
+.modelUrlInput::placeholder {
+  color: rgb(255, 255, 255, 0.35);
+}
+
+.modelUrlInput:focus {
+  outline: none;
+  border-color: rgb(255, 255, 255, 0.35);
+}
+
+.modelUrlBtn {
+  flex-shrink: 0;
+  padding: 0.35em 0.6em;
+  border: 1px solid rgb(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: rgb(255, 255, 255, 0.06);
+  color: var(--TEXT-COLOR);
+  font-size: 0.75rem;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.modelUrlBtn:hover {
+  background: rgb(255, 255, 255, 0.12);
+  border-color: rgb(255, 255, 255, 0.2);
+}
+
+.modelUrlBtn.save {
+  background: rgb(255, 255, 255, 0.16);
+}
+
+.modelUrlBtn.save:hover {
+  background: rgb(255, 255, 255, 0.24);
 }
 
 .chatBox {

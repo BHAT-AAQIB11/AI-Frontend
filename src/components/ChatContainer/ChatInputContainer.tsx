@@ -224,4 +224,3 @@ export default function ChatInputContainer({
   );
 }
 
-/*http://localhost:11434/api/show*/

@@ -1,4 +1,5 @@
 import type { chat } from "./App";
+import { getOllamaUrl } from "./ollama";
 
 export interface ModelDetails {
   parent_model: string;
@@ -24,6 +25,8 @@ export interface ModelItem {
 
 export type ModelItemArray = ModelItem[];
 
+const URL = getOllamaUrl();
+
 export async function getAIResponse(chatArr: chat[], modelName: string) {
   const postData = {
     model: modelName,
@@ -32,7 +35,7 @@ export async function getAIResponse(chatArr: chat[], modelName: string) {
   };
 
   try {
-    const res = await fetch("http://localhost:11434/api/chat", {
+    const res = await fetch(`${URL}/api/chat`, {
       method: "post",
       headers: {
         "Content-Type": "application/json",
@@ -59,7 +62,7 @@ export async function streamAIResponse(
     stream: true,
   };
   try {
-    const response = await fetch("http://localhost:11434/api/chat", {
+    const response = await fetch(`${URL}/api/chat`, {
       method: "post",
       headers: {
         "Content-Type": "application/json",
@@ -130,7 +133,7 @@ export async function streamAIResponse(
 
 export async function getModelInfo(model: string) {
   try {
-    const res = await fetch("http://localhost:11434/api/show", {
+    const res = await fetch(`${URL}/api/show`, {
       method: "post",
 
       body: JSON.stringify({ model: model }),
