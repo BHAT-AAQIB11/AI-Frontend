@@ -13,16 +13,15 @@ export default function HistoryListItem({
   return (
     <li
       className="historyListItem"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClick(id);
-        }
+      onClick={() => {
+        onClick(id);
       }}
     >
       <p>{text}</p>
       <button
         className="deleteChatBtn"
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation();
           handleDeleteChat(id);
         }}
       >

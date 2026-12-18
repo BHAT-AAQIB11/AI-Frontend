@@ -523,35 +523,27 @@
   font-size: 1.1rem;
   display: flex;
   align-items: center;
-  p {
-    max-width: 85%;
-    overflow: hidden;
-  }
-  .deleteChatBtn {
-    width: 10%;
-    border: none;
-    margin-left: auto;
-    background: transparent;
-    color: red;
-    display: none;
-    opacity: 0;
-    place-items: center;
-    transition:
-      opacity 0.3s ease,
-      display 0.3s ease allow-discrete;
-
-    svg {
-      width: 80%;
-    }
-  }
 }
 
-:is(.historyListItem:hover) .deleteChatBtn {
+.historyListItem p {
+  max-width: 85%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deleteChatBtn {
   display: grid;
-  opacity: 1;
-  @starting-style {
-    opacity: 0;
-  }
+  width: 10%;
+  border: none;
+  margin-left: auto;
+  background: transparent;
+  color: rgb(224, 48, 48);
+  place-items: center;
+}
+
+.deleteChatBtn svg {
+  width: 80%;
 }
 
 .menu.closed {
@@ -618,6 +610,22 @@
     .sidebarBtnContainer .sidebarBtn {
       scale: 0 0;
       border: 2px solid;
+    }
+  }
+
+  .historyListItem .deleteChatBtn {
+    display: none;
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      display 0.3s ease allow-discrete;
+  }
+
+  :is(.historyListItem:hover, .historyListItem:focus-within) .deleteChatBtn {
+    display: grid;
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
     }
   }
 }
