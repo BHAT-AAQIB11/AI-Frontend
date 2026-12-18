@@ -122,6 +122,92 @@
   background: transparent !important;
 }
 
+.markdown-body .inlineCode {
+  padding: 0.15em 0.4em;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  white-space: break-spaces;
+  color: #e6edf3;
+  background-color: rgb(255 255 255 / 0.09);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 6px;
+}
+
+.codeBlock {
+  width: 100%;
+  max-width: 100%;
+  margin: 1em 0;
+  overflow: hidden;
+  background: #161b22;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 10px;
+}
+
+.codeBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45em 0.8em;
+  color: rgb(255 255 255 / 0.65);
+  font-size: 0.75rem;
+  background: rgb(255 255 255 / 0.05);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.codeLanguage {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.codeCopyBtn {
+  padding: 0.25em 0.65em;
+  color: whitesmoke;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 6px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.codeCopyBtn:hover {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+.codeCopyBtn:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.markdown-body pre.codeBlockPre {
+  margin: 0;
+  padding: 1em;
+  overflow-x: auto;
+  color: #e6edf3;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  background: transparent;
+  border-radius: 0;
+}
+
+.markdown-body .codeBlockPre code {
+  display: block;
+  padding: 0;
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1em;
+  white-space: pre;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
 .responseStopped {
   color: rgb(250, 180, 180);
   font-style: italic;
