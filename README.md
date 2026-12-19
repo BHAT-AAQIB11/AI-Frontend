@@ -1,23 +1,26 @@
 # AI Frontend (Local LLM Interface)
 
-A responsive web interface built to interact with Large Language Models (LLMs) running locally on your machine. This frontend connects seamlessly to an **Ollama** backend instance to provide chat-based AI experience.
-
-> ⚠️ **Work in Progress:** This project is under active development.
-
-## 🚧 Project Status & Current Capabilities
-
-This project is currently a **Work in Progress (WIP)**.
-
-### What works right now:
-
-- Connecting to a local Ollama instance.
-- Initializing a basic chat interface.
-- Handling active conversations stored temporarily in React state.
+A responsive, privacy-first web interface for chatting with Large Language Models (LLMs) running locally through an **Ollama** backend.
 
 ## 🚀 Features
 
-- **Local & Private:** Your data never leaves your machine.
-- **Fast & Lightweight:** Built using Vite, React, and TypeScript.
+- **Real-Time Streaming with Cancellation:** Responses stream token-by-token for immediate feedback, and any in-flight generation can be stopped instantly via `AbortController`.
+- **Multimodal Vision Support:** Attach images to a prompt and query vision-capable models without leaving the chat.
+- **Rich Markdown Rendering:** GitHub Flavored Markdown with syntax-highlighted, copy-ready code blocks.
+- **Persistent Chat History:** Conversations are saved to `localStorage`, so your sessions survive page reloads and browser restarts.
+- **Configurable Ollama Endpoints:** Point the app at any Ollama host, port, or remote instance from the model selector dropdown.
+- **Local & Private:** Prompts and responses stay on your machine—no telemetry, no cloud dependency.
+- **Fast & Lightweight:** Built with Vite, React, and TypeScript, with a responsive layout for desktop and mobile.
+
+## 📸 Screenshots
+
+### Desktop
+
+![Desktop showcase](./docs/screenshots/desktop-showcase.png)
+
+### Mobile
+
+<img src="./docs/screenshots/mobile-view.png" alt="Mobile view" width="320" />
 
 ---
 
